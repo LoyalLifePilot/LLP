@@ -37,7 +37,7 @@ const supabaseAnonKey: string = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || ext
 const googleClientId: string = process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID || extra.googleClientId || '';
 const useEdgeProxy: boolean = (process.env.EXPO_PUBLIC_USE_EDGE_PROXY ?? extra.useEdgeProxy ?? true) as boolean;
 const encryptionEnabled: boolean = (process.env.EXPO_PUBLIC_ENCRYPTION_ENABLED ?? extra.encryptionEnabled ?? true) as boolean;
-const geminiModel: string = process.env.EXPO_PUBLIC_GEMINI_MODEL || extra.geminiModel || 'gemini-2.0-flash';
+const geminiModel: string = process.env.EXPO_PUBLIC_GEMINI_MODEL || extra.geminiModel || 'gemini-3.8-flash';
 
 export const config: AppConfig = {
   appName: 'LLP: Loyal Life Pilot',

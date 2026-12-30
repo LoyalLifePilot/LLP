@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
 
     const apiKey = Deno.env.get('GEMINI_API_KEY');
     if (!apiKey) return json({ error: 'Advisor is not configured yet (missing GEMINI_API_KEY).' }, 500);
-    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.0-flash';
+    const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.8-flash';
 
     const body = await req.json();
     const messages: { role: string; content: string }[] = Array.isArray(body.messages) ? body.messages.slice(-20) : [];
