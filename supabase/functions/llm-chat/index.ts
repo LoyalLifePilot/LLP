@@ -55,10 +55,16 @@ Deno.serve(async (req) => {
       parts: [{ text: String(m.content).slice(0, 4000) }],
     }));
 
-    const res = await fetch(
+    // Give the AI a fixed time limit so the app always gets a readable reply, never a silent failure.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    let res: Response;
+    try {
+      res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
       {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: `${system}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
@@ -67,6 +73,12 @@ Deno.serve(async (req) => {
         }),
       },
     );
+    } catch (e) {
+      clearTimeout(timer);
+      const aborted = (e as Error).name === 'AbortError';
+      return json({ error: aborted ? 'The writer took too long. Please tap the button again.' : 'Could not reach the AI service. Please try again.' }, 504);
+    }
+    clearTimeout(timer);
     const out = await res.json();
     if (!res.ok) {
       const msg = out?.error?.message ?? 'The advisor is busy. Please try again in a moment.';
