@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -87,7 +87,7 @@ export default function Onboarding() {
         <ProgressBar percent={((index + 1) / ITEMS.length) * 100} />
       </View>
 
-      <View style={styles.body}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {isSectionStart ? (
           <Animated.View entering={FadeIn.duration(300)} style={styles.section}>
             <Text style={styles.sectionTitle}>{section.title}</Text>
@@ -105,7 +105,7 @@ export default function Onboarding() {
           submitLabel={index === ITEMS.length - 1 ? 'Finish' : 'Next'}
         />
         {err ? <Text style={styles.err}>{err}</Text> : null}
-      </View>
+      </ScrollView>
 
       <View style={styles.footer}>
         <Button
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg, padding: space.lg, gap: space.lg },
   top: { gap: space.sm },
   topRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  body: { flex: 1, gap: space.lg, justifyContent: 'center' },
+  body: { gap: space.lg, flexGrow: 1, justifyContent: 'center', paddingBottom: space.lg },
   section: { gap: 4, marginBottom: space.sm },
   sectionTitle: { ...font.label, color: colors.gold },
   err: { color: colors.danger },

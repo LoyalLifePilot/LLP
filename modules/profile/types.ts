@@ -1,4 +1,4 @@
-export type ItemKind = 'text' | 'multiline' | 'list' | 'date' | 'choice';
+export type ItemKind = 'text' | 'multiline' | 'list' | 'date' | 'choice' | 'time' | 'timeRange';
 
 export interface ItemDef {
   id: string;
@@ -11,6 +11,8 @@ export interface ItemDef {
   /** Sensitive items are encrypted on-device before they leave the phone. */
   sensitive: boolean;
   options?: string[];
+  /** Quick picks shown as tap-able chips so the user types less. */
+  suggestions?: string[];
   placeholder?: string;
 }
 

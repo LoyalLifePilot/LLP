@@ -24,9 +24,9 @@ export const ITEMS: ItemDef[] = [
   // ABOUT
   { id: 'full_name', section: 'about', title: 'Your name', question: 'What is your full name?', kind: 'text', mandatory: true, sensitive: false, placeholder: 'e.g. Asha Rao' },
   { id: 'preferred_name', section: 'about', title: 'What you like to be called', question: 'What should I call you day to day?', kind: 'text', mandatory: false, sensitive: false },
-  { id: 'birth_date', section: 'about', title: 'Date of birth', question: 'When were you born?', hint: 'Used for birthday reminders and age-aware advice.', kind: 'date', mandatory: true, sensitive: false, placeholder: 'YYYY-MM-DD' },
+  { id: 'birth_date', section: 'about', title: 'Date of birth', question: 'When were you born?', hint: 'Used for birthday reminders and age-aware advice.', kind: 'date', mandatory: true, sensitive: false },
   { id: 'city', section: 'about', title: 'Where you live', question: 'Which city do you live in?', kind: 'text', mandatory: true, sensitive: false },
-  { id: 'languages', section: 'about', title: 'Languages', question: 'Which languages do you speak or read?', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add a language' },
+  { id: 'languages', section: 'about', title: 'Languages', question: 'Which languages do you speak or read?', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add a language', suggestions: ['English', 'Bengali', 'Hindi', 'Urdu', 'Tamil', 'Telugu', 'Marathi', 'Gujarati', 'Punjabi', 'Odia', 'Kannada', 'Malayalam'] },
   { id: 'phone', section: 'about', title: 'Phone number', question: 'Your phone number, if you want reminders by call or message?', kind: 'text', mandatory: false, sensitive: true },
 
   // FAMILY
@@ -44,11 +44,11 @@ export const ITEMS: ItemDef[] = [
   { id: 'certifications', section: 'education', title: 'Courses & certificates', question: 'Any courses, certificates or training you completed?', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add a course' },
 
   // CAREER
-  { id: 'current_role', section: 'career', title: 'Current job', question: 'What is your current role and employer?', hint: 'Write "Not working" or "Student" if that applies.', kind: 'text', mandatory: true, sensitive: false },
+  { id: 'current_role', section: 'career', title: 'Current job', question: 'What is your current role and employer?', hint: 'Write "Not working" or "Student" if that applies.', kind: 'text', mandatory: true, sensitive: false, suggestions: ['Student', 'Not working', 'Self-employed', 'Business owner', 'Homemaker'] },
   { id: 'career_history', section: 'career', title: 'Work history', question: 'What jobs or roles have you had before, and for roughly how long?', kind: 'list', mandatory: true, sensitive: false, placeholder: 'Role at Company – years' },
   { id: 'work_mode', section: 'career', title: 'Work style', question: 'How do you usually work?', kind: 'choice', mandatory: true, sensitive: false, options: ['Office', 'Remote', 'Hybrid', 'Field work', 'Not working', 'Student'] },
-  { id: 'skills', section: 'career', title: 'Skills', question: 'What are your strongest professional skills?', kind: 'list', mandatory: true, sensitive: false, placeholder: 'Add a skill' },
-  { id: 'work_tools', section: 'career', title: 'Work tools', question: 'Which tools do you use for work? (Gmail, Sheets, Notion, Slack…)', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add a tool' },
+  { id: 'skills', section: 'career', title: 'Skills', question: 'What are your strongest professional skills?', kind: 'list', mandatory: true, sensitive: false, placeholder: 'Add a skill', suggestions: ['Communication', 'Leadership', 'Sales', 'Marketing', 'Teaching', 'Coding', 'Design', 'Accounting', 'Customer care', 'Writing', 'Public speaking', 'Problem solving'] },
+  { id: 'work_tools', section: 'career', title: 'Work tools', question: 'Which tools do you use for work? (Gmail, Sheets, Notion, Slack…)', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add a tool', suggestions: ['Gmail', 'Google Sheets', 'Google Docs', 'Google Calendar', 'Microsoft Excel', 'Notion', 'Slack', 'WhatsApp Business', 'Canva', 'Trello'] },
   { id: 'career_goals', section: 'career', title: 'Career goals', question: 'Where do you want your career to be in 1–3 years?', kind: 'multiline', mandatory: false, sensitive: false },
 
   // PROJECTS
@@ -56,16 +56,16 @@ export const ITEMS: ItemDef[] = [
   { id: 'business', section: 'projects', title: 'Business', question: 'Do you run a business or freelance? Tell me briefly.', kind: 'multiline', mandatory: false, sensitive: false },
 
   // ROUTINE
-  { id: 'work_hours', section: 'routine', title: 'Working hours', question: 'When do you usually start and finish work?', kind: 'text', mandatory: true, sensitive: false, placeholder: 'e.g. 10:00 – 18:30' },
-  { id: 'wake_time', section: 'routine', title: 'Wake-up time', question: 'What time do you usually wake up?', kind: 'text', mandatory: false, sensitive: false, placeholder: 'e.g. 06:30' },
+  { id: 'work_hours', section: 'routine', title: 'Working hours', question: 'When do you usually start and finish work?', kind: 'timeRange', mandatory: true, sensitive: false },
+  { id: 'wake_time', section: 'routine', title: 'Wake-up time', question: 'What time do you usually wake up?', kind: 'time', mandatory: false, sensitive: false },
   { id: 'routine_notes', section: 'routine', title: 'Typical day', question: 'Walk me through a typical day in a few lines.', kind: 'multiline', mandatory: false, sensitive: false },
 
   // HEALTH
-  { id: 'health_conditions', section: 'health', title: 'Health notes', question: 'Any health conditions or allergies I should keep in mind?', hint: 'Private. Encrypted on your device.', kind: 'multiline', mandatory: false, sensitive: true },
-  { id: 'fitness', section: 'health', title: 'Fitness', question: 'How do you stay active?', kind: 'text', mandatory: false, sensitive: false },
+  { id: 'health_conditions', section: 'health', title: 'Health notes', question: 'Any health conditions or allergies I should keep in mind?', hint: 'Private. Encrypted on your device.', kind: 'multiline', mandatory: false, sensitive: true, suggestions: ['None', 'Diabetes', 'Blood pressure', 'Asthma', 'Thyroid', 'Allergies'] },
+  { id: 'fitness', section: 'health', title: 'Fitness', question: 'How do you stay active?', kind: 'text', mandatory: false, sensitive: false, suggestions: ['Walking', 'Gym', 'Yoga', 'Running', 'Cycling', 'Not active right now'] },
 
   // MONEY
-  { id: 'income_range', section: 'money', title: 'Income range', question: 'Roughly what range is your monthly income in?', hint: 'Private. Encrypted on your device. Skip if you prefer.', kind: 'text', mandatory: false, sensitive: true },
+  { id: 'income_range', section: 'money', title: 'Income range', question: 'Roughly what range is your monthly income in?', hint: 'Private. Encrypted on your device. Skip if you prefer.', kind: 'text', mandatory: false, sensitive: true, suggestions: ['Under ₹20,000', '₹20,000–50,000', '₹50,000–1,00,000', 'Above ₹1,00,000', 'Prefer not to say'] },
   { id: 'money_goals', section: 'money', title: 'Money goals', question: 'Any savings or money goals you are working towards?', kind: 'multiline', mandatory: false, sensitive: true },
 
   // GOALS
@@ -76,7 +76,7 @@ export const ITEMS: ItemDef[] = [
   // PREFERENCES
   { id: 'comm_style', section: 'preferences', title: 'Advice style', question: 'How should I talk to you?', kind: 'choice', mandatory: true, sensitive: false, options: ['Short and direct', 'Warm and detailed', 'Motivating', 'Calm and gentle'] },
   { id: 'reminder_style', section: 'preferences', title: 'Reminders', question: 'How would you like reminders?', kind: 'choice', mandatory: false, sensitive: false, options: ['Gentle', 'Firm', 'Only important ones'] },
-  { id: 'interests', section: 'preferences', title: 'Interests', question: 'What do you enjoy reading, watching or doing for fun?', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add an interest' },
+  { id: 'interests', section: 'preferences', title: 'Interests', question: 'What do you enjoy reading, watching or doing for fun?', kind: 'list', mandatory: false, sensitive: false, placeholder: 'Add an interest', suggestions: ['Reading', 'Music', 'Movies', 'Cricket', 'Football', 'Travel', 'Cooking', 'Photography', 'Gaming', 'Yoga', 'Dance', 'Volunteering'] },
   { id: 'dislikes', section: 'preferences', title: 'Things to avoid', question: 'Anything you do not want me to do or suggest?', kind: 'multiline', mandatory: false, sensitive: false },
 
   // NOW

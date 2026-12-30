@@ -7,7 +7,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { bootstrapModules } from '@/modules';
 import { useAuth } from '@/modules/auth';
 import { useProfile } from '@/modules/profile';
-import { colors } from '@/lib/theme';
+import { colors, font, space } from '@/lib/theme';
+import { Button } from '@/components/ui/Button';
+import { Text, View } from 'react-native';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -42,4 +44,15 @@ function ProfileSync() {
     if (status === 'signedOut') useProfile.getState().reset();
   }, [status, userId]);
   return null;
+}
+
+/** Shows a readable message instead of a blank white screen if something breaks. */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => void }) {
+  return (
+    <View style={{ flex: 1, padding: space.lg, justifyContent: 'center', gap: space.md, backgroundColor: colors.bg }}>
+      <Text style={font.title}>Something went wrong</Text>
+      <Text style={font.body}>{error?.message ?? 'Unknown error'}</Text>
+      <Button title="Try again" onPress={retry} />
+    </View>
+  );
 }
