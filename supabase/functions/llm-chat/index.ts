@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
 
     // Give the AI a fixed time limit so the app always gets a readable reply, never a silent failure.
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), 60000);
     let res: Response;
     try {
       res = await fetch(
@@ -68,7 +68,12 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: `${system}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
           contents,
-          generationConfig: { temperature: task ? task.temp : 0.7, maxOutputTokens: task ? task.max : 700 },
+          generationConfig: {
+            temperature: task ? task.temp : 0.7,
+            maxOutputTokens: task ? task.max : 700,
+            // Keep thinking light so replies arrive quickly on the free tier.
+            thinkingConfig: { thinkingLevel: 'low' },
+          },
         }),
       },
     );
