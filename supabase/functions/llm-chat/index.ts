@@ -1,7 +1,7 @@
 // Supabase Edge Function: profile-aware advisor reply using Google Gemini.
 // The Gemini API key is read from a Supabase secret and never reaches the app.
 // Deploy: see SETUP.md (supabase functions deploy llm-chat).
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// No heavy library: the sign-in check is a single small request (keeps the free tier fast and reliable).
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -33,11 +33,10 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
     const auth = req.headers.get('Authorization') ?? '';
-    const supa = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: auth } },
+    const who = await fetch(`${Deno.env.get('SUPABASE_URL')}/auth/v1/user`, {
+      headers: { Authorization: auth, apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '' },
     });
-    const { data: userData, error: userErr } = await supa.auth.getUser();
-    if (userErr || !userData.user) return json({ error: 'Please sign in again.' }, 401);
+    if (!who.ok) return json({ error: 'Please sign in again.' }, 401);
 
     const apiKey = Deno.env.get('GEMINI_API_KEY');
     if (!apiKey) return json({ error: 'Advisor is not configured yet (missing GEMINI_API_KEY).' }, 500);
