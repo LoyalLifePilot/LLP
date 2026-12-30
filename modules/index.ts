@@ -9,4 +9,5 @@ import './profile';
 import './onboarding';
 import './dashboard';
 import './advisor';
+import './career';
 export { registry, bus, getAppContext, bootstrapModules } from './core';

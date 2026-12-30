@@ -15,6 +15,7 @@ export default function AppTabs() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
+      <Tabs.Screen name="career" options={{ title: 'Career' }} />
       <Tabs.Screen name="advisor" options={{ title: 'Advisor' }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
     </Tabs>

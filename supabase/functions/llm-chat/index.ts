@@ -15,6 +15,20 @@ Be concise, warm and practical. Give 2-5 clear next steps when advising. Hide co
 If something is outside what you know, say so briefly and offer a simple way forward.
 Never invent facts about the user that are not in the profile.`;
 
+/** Extra instructions for document tasks. The app picks the task; the user never types it. */
+const TASKS: Record<string, { system: string; max: number; temp: number }> = {
+  cv: {
+    max: 2000,
+    temp: 0.5,
+    system: `You write a professional CV from the user's profile. Output clean Markdown with these sections, in order: Name and contact (only what the profile has), Summary (3 lines), Experience (most recent first, bullet points with results), Education, Skills, Projects, Certifications. Use action verbs and numbers where the profile gives them. Do not invent employers, dates, degrees or numbers. If a section has no data, leave it out. End with a short line under "Missing details to strengthen this CV" listing up to 3 things the user could add.`,
+  },
+  linkedin: {
+    max: 1500,
+    temp: 0.6,
+    system: `You write a LinkedIn profile from the user's profile. Output Markdown with these sections: Headline (max 220 characters), About (first person, 3 short paragraphs, warm and specific), Experience highlights (3-5 bullets), Skills (top 10, comma separated), Suggested featured items (2-3). Do not invent facts that are not in the profile. End with one line under "Next step" suggesting what to post or update this week.`,
+  },
+};
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
@@ -33,6 +47,9 @@ Deno.serve(async (req) => {
     const messages: { role: string; content: string }[] = Array.isArray(body.messages) ? body.messages.slice(-20) : [];
     const profile: string = typeof body.profile === 'string' ? body.profile.slice(0, 12000) : '';
 
+    const task = typeof body.task === 'string' && TASKS[body.task] ? TASKS[body.task] : null;
+    const system = task ? task.system : SYSTEM;
+
     const contents = messages.map((m) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: String(m.content).slice(0, 4000) }],
@@ -44,9 +61,9 @@ Deno.serve(async (req) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: `${SYSTEM}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
+          systemInstruction: { parts: [{ text: `${system}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
           contents,
-          generationConfig: { temperature: 0.7, maxOutputTokens: 700 },
+          generationConfig: { temperature: task ? task.temp : 0.7, maxOutputTokens: task ? task.max : 700 },
         }),
       },
     );
