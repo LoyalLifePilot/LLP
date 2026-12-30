@@ -28,12 +28,28 @@ export const useAuth = create<AuthStore>((set) => ({
       });
       bus.emit('auth.changed', { event, userId: session?.user?.id ?? null });
     });
-    supabase.auth.getSession().then(({ data }) => {
-      set({
-        session: data.session,
-        user: data.session?.user ?? null,
-        status: data.session ? 'signedIn' : 'signedOut',
-      });
-    });
+    // Safety net: never leave the user on a spinner. If the session check does
+    // not answer in time, treat the user as signed out so the sign-in page shows.
+    const watchdog = setTimeout(() => {
+      if (useAuth.getState().status === 'loading') {
+        console.warn('[auth] session check timed out; showing sign-in');
+        set({ status: 'signedOut' });
+      }
+    }, 6000);
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        set({
+          session: data.session,
+          user: data.session?.user ?? null,
+          status: data.session ? 'signedIn' : 'signedOut',
+        });
+      })
+      .catch((e) => {
+        console.warn('[auth] getSession failed', e);
+        set({ status: 'signedOut' });
+      })
+      .finally(() => clearTimeout(watchdog));
   },
 }));

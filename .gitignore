@@ -39,3 +39,5 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+dist-llp-web.zip
+dist-llp-web-v2.zip
