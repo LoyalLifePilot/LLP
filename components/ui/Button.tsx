@@ -42,7 +42,7 @@ export function Button({
 
 const VARIANTS = {
   primary: { bg: colors.accent, fg: colors.white, border: colors.accent },
-  secondary: { bg: colors.surface, fg: colors.ink, border: colors.line },
+  secondary: { bg: colors.surfaceAlt, fg: colors.ink, border: '#CFC9BA' },
   ghost: { bg: 'transparent', fg: colors.inkSoft, border: 'transparent' },
 } as const;
 
