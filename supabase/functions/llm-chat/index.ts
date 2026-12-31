@@ -54,40 +54,47 @@ Deno.serve(async (req) => {
       parts: [{ text: String(m.content).slice(0, 4000) }],
     }));
 
-    // Give the AI a fixed time limit so the app always gets a readable reply, never a silent failure.
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 60000);
-    let res: Response;
-    try {
-      res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: `${system}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
-          contents,
-          generationConfig: {
-            temperature: task ? task.temp : 0.7,
-            maxOutputTokens: task ? task.max : 700,
-            // Keep thinking light so replies arrive quickly on the free tier.
-            thinkingConfig: { thinkingLevel: 'low' },
-          },
-        }),
+    // Try the main model, then a backup free model if the first is busy or slow.
+    const models = [model, 'gemini-3.6-flash'].filter((m, i, a) => a.indexOf(m) === i);
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: `${system}\n\nUSER PROFILE:\n${profile || '(not provided yet)'}` }] },
+      contents,
+      generationConfig: {
+        temperature: task ? task.temp : 0.7,
+        maxOutputTokens: task ? task.max : 700,
+        thinkingConfig: { thinkingLevel: 'low' },
       },
-    );
-    } catch (e) {
-      clearTimeout(timer);
-      const aborted = (e as Error).name === 'AbortError';
-      return json({ error: aborted ? 'The writer took too long. Please tap the button again.' : 'Could not reach the AI service. Please try again.' }, 504);
+    });
+
+    let out: any = null;
+    let lastError = 'The AI is busy right now. Please try again in a minute.';
+    let lastStatus = 503;
+    for (const m of models) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 40000);
+      try {
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`,
+          { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: payload },
+        );
+        clearTimeout(timer);
+        const data = await r.json().catch(() => null);
+        if (r.ok) {
+          out = data;
+          break;
+        }
+        lastStatus = r.status === 429 ? 429 : 503;
+        lastError = data?.error?.message ?? lastError;
+        // Only retry on busy/overloaded/rate-limited responses; other errors are final.
+        if (![429, 500, 502, 503, 504].includes(r.status)) return json({ error: lastError }, 502);
+      } catch (e) {
+        clearTimeout(timer);
+        lastError = (e as Error).name === 'AbortError'
+          ? 'The writer took too long. Please tap the button again.'
+          : 'Could not reach the AI service. Please try again.';
+      }
     }
-    clearTimeout(timer);
-    const out = await res.json();
-    if (!res.ok) {
-      const msg = out?.error?.message ?? 'The advisor is busy. Please try again in a moment.';
-      return json({ error: msg }, res.status === 429 ? 429 : 502);
-    }
+    if (!out) return json({ error: lastError }, lastStatus);
     const reply: string =
       out?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('').trim() ||
       'I could not come up with an answer just now. Could you rephrase that?';
