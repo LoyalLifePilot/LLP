@@ -34,7 +34,7 @@ jobs:
       - name: Build the APK in Expo's cloud
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: eas build --platform android --profile preview --non-interactive --no-wait
+        run: eas build --platform android --profile preview --non-interactive
 
       - name: Show where to download
         run: echo "Open https://expo.dev and go to your LLP project → Builds. The newest Android build has the APK download button."
