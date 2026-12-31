@@ -41,3 +41,4 @@ yarn-error.*
 /android
 dist-llp-web.zip
 dist-llp-web-v2.zip
+dist-llp-web-*.zip
