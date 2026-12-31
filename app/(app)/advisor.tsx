@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View, Pressable, ActivityIndicator } from 'react-native';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useAuth } from '@/modules/auth';
 import { useAdvisor, type ChatMessage } from '@/modules/advisor';
 import { useProfile, profileSummary } from '@/modules/profile';
@@ -30,7 +31,10 @@ export default function Advisor() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
-        <Text style={font.title}>Advisor</Text>
+        <View style={styles.titleRow}>
+          <View style={styles.dot} />
+          <Text style={font.title}>Advisor</Text>
+        </View>
         <Text style={styles.sub}>Knows your profile · private</Text>
       </View>
 
@@ -77,10 +81,11 @@ export default function Advisor() {
           <Pressable
             onPress={() => submit()}
             disabled={!text.trim() || sending}
-            style={[styles.send, (!text.trim() || sending) && { opacity: 0.4 }]}
+            style={({ pressed }) => [styles.send, (!text.trim() || sending) && { opacity: 0.35 }, pressed && { transform: [{ scale: 0.94 }] }]}
             accessibilityRole="button"
+            accessibilityLabel="Send message"
           >
-            <Text style={styles.sendText}>Send</Text>
+            <Ionicons name="arrow-up" size={20} color={colors.white} />
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -113,6 +118,8 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: { paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.sm, gap: 2 },
   sub: { color: colors.muted, fontSize: 13 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.accent },
   list: { padding: space.lg, gap: space.sm, flexGrow: 1 },
   row: { flexDirection: 'row' },
   bubble: { maxWidth: '82%', paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.md },
@@ -120,12 +127,11 @@ const styles = StyleSheet.create({
   theirs: { backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, borderBottomLeftRadius: 4 },
   bubbleText: { fontSize: 16, lineHeight: 23, color: colors.ink },
   empty: { gap: space.md, marginTop: space.xl },
-  suggest: { gap: space.sm, marginTop: space.sm },
-  suggestChip: { alignSelf: 'flex-start', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: radius.pill, paddingVertical: 10, paddingHorizontal: 16 },
+  suggest: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
+  suggestChip: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: radius.pill, paddingVertical: 10, paddingHorizontal: 16, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
   suggestText: { color: colors.inkSoft, fontSize: 15 },
   error: { color: colors.danger, paddingHorizontal: space.lg },
-  inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, padding: space.md, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line, backgroundColor: colors.surface },
+  inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, paddingHorizontal: space.md, paddingVertical: space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line, backgroundColor: colors.surface },
   input: { flex: 1, maxHeight: 120, backgroundColor: colors.bg, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 10, fontSize: 16, color: colors.ink },
-  send: { backgroundColor: colors.accent, borderRadius: radius.pill, paddingVertical: 12, paddingHorizontal: 18 },
-  sendText: { color: colors.white, fontWeight: '600' },
+  send: { width: 46, height: 46, borderRadius: 23, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
 });

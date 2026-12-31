@@ -6,6 +6,7 @@ interface InboxStore {
   userId: string | null;
   messages: AgentMessage[];
   error: string | null;
+  notice: string | null;
   load: (userId: string) => Promise<void>;
   read: (ids: string[]) => Promise<void>;
   reset: () => void;
@@ -17,6 +18,7 @@ export const useInbox = create<InboxStore>((set, get) => ({
   userId: null,
   messages: [],
   error: null,
+  notice: null,
 
   load: async (userId) => {
     set({ userId });
@@ -44,7 +46,7 @@ export const useInbox = create<InboxStore>((set, get) => ({
 
   reset: () => {
     spokenIds = new Set();
-    set({ userId: null, messages: [], error: null });
+    set({ userId: null, messages: [], error: null, notice: null });
   },
 }));
 

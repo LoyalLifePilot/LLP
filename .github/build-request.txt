@@ -9,3 +9,4 @@ Build request 8: CV as PDF and Word export.
 Build request 9: visible secondary buttons and tab icons.
 Build request 10: agent inbox and notifications.
 Build request 11: project ID set so notifications register.
+Build request 12: tab bar fix, Advisor polish, notification status notice.

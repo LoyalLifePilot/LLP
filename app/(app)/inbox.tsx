@@ -14,7 +14,7 @@ const KIND_LABEL: Record<string, string> = { info: 'Update', question: 'Question
 /** Messages from the builder agent. Tap a message to hear it read aloud. */
 export default function Inbox() {
   const userId = useAuth((s) => s.user?.id ?? null);
-  const { messages, error, load, read } = useInbox();
+  const { messages, error, notice, load, read } = useInbox();
 
   useEffect(() => {
     if (userId) load(userId);
@@ -61,6 +61,7 @@ export default function Inbox() {
         </Card>
       ))}
 
+      {notice ? <Card delay={40}><Text style={styles.notice}>{notice}</Text></Card> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
     </Screen>
   );
@@ -73,4 +74,5 @@ const styles = StyleSheet.create({
   time: { marginLeft: 'auto', fontSize: 11, color: colors.muted },
   body: { fontSize: 15, lineHeight: 22, color: colors.ink },
   error: { color: colors.danger, fontSize: 14, marginTop: space.sm },
+  notice: { color: colors.inkSoft, fontSize: 14, lineHeight: 20 },
 });

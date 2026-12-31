@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { useAuth } from '@/modules/auth';
 import { useInbox, registerPush, setupNotifications } from '@/modules/agent';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const icon = (name: 'home' | 'briefcase' | 'chatbubble-ellipses' | 'person') =>
   ({ color, size, focused }: any) => (
@@ -13,10 +14,15 @@ const icon = (name: 'home' | 'briefcase' | 'chatbubble-ellipses' | 'person') =>
 
 export default function AppTabs() {
   const userId = useAuth((s) => s.user?.id ?? null);
+  const insets = useSafeAreaInsets();
   useEffect(() => {
     if (!userId) return;
     setupNotifications();
-    registerPush(userId).catch(() => {});
+    registerPush(userId)
+      .then((token) => {
+        useInbox.setState({ notice: token ? null : 'Notifications are off. Open phone Settings, then Apps, LLP, Notifications, and turn them on.' });
+      })
+      .catch((e) => useInbox.setState({ notice: 'Notifications could not be set up: ' + (e as Error).message }));
     const load = () => useInbox.getState().load(userId);
     load();
     const timer = setInterval(load, 60000);
@@ -32,8 +38,16 @@ export default function AppTabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.line, height: Platform.OS === 'web' ? 62 : undefined },
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.line,
+          height: 62 + (Platform.OS === 'web' ? 0 : insets.bottom),
+          paddingBottom: Platform.OS === 'web' ? 8 : Math.max(insets.bottom, 8),
+          paddingTop: 6,
+        },
+        tabBarItemStyle: { paddingVertical: 2 },
+        tabBarShowLabel: true,
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '600', marginTop: 0 },
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
