@@ -5,3 +5,4 @@ Build request 4: Android APK after package lock fix (.npmrc legacy-peer-deps).
 Build request 5: wait for result to read Expo error log.
 Build request 6: build report written to branch.
 Build request 7: punycode fix for Android bundle.
+Build request 8: CV as PDF and Word export.

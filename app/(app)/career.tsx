@@ -8,7 +8,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/modules/auth';
-import { useCareer, type DocKind } from '@/modules/career';
+import { useCareer, exportPdf, exportWord, type DocKind } from '@/modules/career';
 import { useProfile, profileSummary, isAnswered, ITEMS } from '@/modules/profile';
 import { colors, font, radius, space } from '@/lib/theme';
 
@@ -111,6 +111,12 @@ export default function Career() {
                 />
               ) : null}
             </View>
+            {doc && kind === 'cv' ? (
+              <View style={styles.actions}>
+                <Button title="Save as PDF" variant="secondary" onPress={() => exportPdf(META.cv.title, doc.content).catch((e) => useCareer.setState({ error: (e as Error).message }))} style={{ flex: 1 }} />
+                <Button title="Save as Word" variant="secondary" onPress={() => exportWord('My CV', doc.content).catch((e) => useCareer.setState({ error: (e as Error).message }))} style={{ flex: 1 }} />
+              </View>
+            ) : null}
             {doc ? <Text style={styles.stamp}>Updated {new Date(doc.updatedAt).toLocaleString()}</Text> : null}
           </Card>
         );

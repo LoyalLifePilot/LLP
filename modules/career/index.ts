@@ -14,3 +14,5 @@ registry.register({
 
 export { useCareer } from './store';
 export type { Doc, DocKind } from './service';
+
+export { exportPdf, exportWord } from './export';
