@@ -7,3 +7,4 @@ Build request 6: build report written to branch.
 Build request 7: punycode fix for Android bundle.
 Build request 8: CV as PDF and Word export.
 Build request 9: visible secondary buttons and tab icons.
+Build request 10: agent inbox and notifications.
