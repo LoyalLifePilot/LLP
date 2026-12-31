@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import * as Clipboard from 'expo-clipboard';
+import Markdown from 'react-native-markdown-display';
 import { router } from 'expo-router';
 import { Screen } from '@/components/ui/Screen';
 import { Card } from '@/components/ui/Card';
@@ -89,7 +90,7 @@ export default function Career() {
 
             {doc ? (
               <Animated.View entering={FadeIn.duration(300)} style={styles.doc}>
-                <Text selectable style={styles.docText}>{doc.content}</Text>
+                <Markdown style={mdStyles}>{doc.content}</Markdown>
               </Animated.View>
             ) : null}
 
@@ -119,6 +120,17 @@ export default function Career() {
     </Screen>
   );
 }
+
+const mdStyles = {
+  body: { fontSize: 14, lineHeight: 21, color: colors.ink },
+  heading1: { fontSize: 20, fontWeight: '700' as const, color: colors.accent, marginTop: space.md, marginBottom: space.xs },
+  heading2: { fontSize: 16, fontWeight: '700' as const, color: colors.accent, marginTop: space.md, marginBottom: space.xs },
+  heading3: { fontSize: 15, fontWeight: '600' as const, color: colors.ink, marginTop: space.sm, marginBottom: 2 },
+  strong: { fontWeight: '700' as const },
+  bullet_list_icon: { color: colors.accent, fontSize: 14 },
+  hr: { backgroundColor: colors.line, height: StyleSheet.hairlineWidth, marginVertical: space.md },
+  paragraph: { marginTop: 0, marginBottom: space.sm },
+};
 
 const styles = StyleSheet.create({
   gapCard: { backgroundColor: colors.goldSoft, gap: space.sm },
