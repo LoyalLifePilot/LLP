@@ -1,0 +1,39 @@
+name: Build Android APK
+
+# Builds start when the file .github/build-request.txt changes on this branch,
+# or when you press "Run workflow" in GitHub (after this is merged to main).
+on:
+  push:
+    branches: [arena/9e2f2b0d-llp]
+    paths: ['.github/build-request.txt']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install packages
+        run: npm ci --legacy-peer-deps
+
+      - name: Set up Expo build tool
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Create the Expo project link (first time only)
+        run: eas init --non-interactive --force || true
+
+      - name: Build the APK in Expo's cloud
+        run: eas build --platform android --profile preview --non-interactive --no-wait
+
+      - name: Show where to download
+        run: echo "Open https://expo.dev and go to your LLP project → Builds. The newest Android build has the APK download button."

@@ -12,20 +12,25 @@
       "resizeMode": "contain",
       "backgroundColor": "#0B1020"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.loyallifepilot.llp"
     },
     "android": {
-      "package": "com.loyallifepilot.llp",
       "adaptiveIcon": {
         "backgroundColor": "#0B1020",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "permissions": ["RECEIVE_BOOT_COMPLETED", "POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM"],
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM"
+      ],
       "package": "com.loyallifepilot.llp"
     },
     "web": {
@@ -51,10 +56,10 @@
       "reactCanary": false
     },
     "extra": {
-      "supabaseUrl": "",
-      "supabaseAnonKey": "",
+      "supabaseUrl": "https://hbfjesmggexsxustrpyt.supabase.co",
+      "supabaseAnonKey": "sb_publishable_HtusOzE1OW3cKuysDsPa2w_11Me_Hk4",
       "googleClientId": "",
-      "geminiModel": "gemini-3.8-flash",
+      "geminiModel": "gemini-2.0-flash",
       "useEdgeProxy": true,
       "encryptionEnabled": true,
       "eas": {
