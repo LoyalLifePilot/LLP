@@ -8,6 +8,9 @@ on:
     paths: ['.github/build-request.txt']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,9 +35,23 @@ jobs:
         run: eas init --non-interactive --force || true
 
       - name: Build the APK in Expo's cloud
+        id: build
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: eas build --platform android --profile preview --non-interactive
+        run: |
+          set -o pipefail
+          eas build --platform android --profile preview --non-interactive 2>&1 | tee build-output.txt
+
+      - name: Save the build report to the branch (so the error can be read)
+        if: always()
+        run: |
+          mkdir -p .github/reports
+          { echo "Result: ${{ steps.build.outcome }}  Time: $(date -u)"; echo; tail -c 60000 build-output.txt 2>/dev/null; } > .github/reports/last-build.txt
+          git config user.name "llp-build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add .github/reports/last-build.txt
+          git commit -m "Build report (${{ steps.build.outcome }})" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME} || true
 
       - name: Show where to download
         run: echo "Open https://expo.dev and go to your LLP project → Builds. The newest Android build has the APK download button."
