@@ -1,4 +1,4 @@
-Result: success  Time: Thu Dec 31 11:25:40 UTC 2026
+Result: success  Time: Thu Dec 31 16:09:39 UTC 2026
 
 Node.js v20.20.2 is deprecated. A future release of EAS CLI will require Node.js 22 or newer.
 Resolved "preview" environment for the build. Learn more: https://docs.expo.dev/eas/environment-variables/#setting-the-environment-for-your-builds
@@ -15,33 +15,33 @@ Compressing project files and uploading to EAS Build. Learn more: https://expo.f
 - Computing project fingerprint
 ✔ Computed project fingerprint
 
-See logs: https://expo.dev/accounts/loyallifepilots-team/projects/llp/builds/6c11ce6e-b3b9-4d63-a233-7cf1f9bcede4
+See logs: https://expo.dev/accounts/loyallifepilots-team/projects/llp/builds/c4406210-780d-42d5-8740-df0ff013d741
 
 Waiting for build to complete. You can press Ctrl+C to exit.
 - Waiting for build to complete.
 ✔ Build finished
 
   ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-  █ ▄▄▄▄▄ █▄▄████▀█ █▄▄ ▀█ ▀▄▀█▄█ ▄▄▄▄▄ █
-  █ █   █ █ ▀█   ▄██▀ █ █     ███ █   █ █
-  █ █▄▄▄█ █▄ ▄▄███▄█▄▄  ███▄█ ▄ █ █▄▄▄█ █
-  █▄▄▄▄▄▄▄█▄▀▄▀ █ ▀▄▀ ▀▄█ █▄█ █ █▄▄▄▄▄▄▄█
-  █▄▄▄▄▀▀▄█▄██▀ █▀██▄█▀█ █▀▄█▄▄ ▄█▀▄  ▀▄█
-  █▀█ ▄█▀▄██ ▀▄   ▀█▄▀██▄█▄█▀▀█  ▀ ▄█  ▀█
-  █ ▀ ██▄▄█  ▀█ ▄█ ▄ █▀▄█ █▀▄▄ ▀  ▀   █ █
-  █▀▄▄▀▄▄▄█ ▀████▀▀ ▄█▄▀▀█▀▄▄█▀█▀█▀  █▄▀█
-  █▄▀▄▄▄▀▄▄    ▀▄▄▀██▄█ ▄▄▀█▄█ ▄█▀▀█▀▄ ▀█
-  █▄ ▄▀▄█▄█▄██▀▀█▄▄▀▀▀███▀▀▀██  ▄▀▀ ▀▄ ▄█
-  █▀  ▄▄▀▄▀▄█ ▀██▀██▄█▀▀▄▄ █▀▄▄  █▀▄██ ██
-  █▄▀█▀▀ ▄▄█▀▀ ▄ ▀█▄█▄▀█▄▄▄▄▀███▀█▄▄ ▀███
-  █▄█ ██▀▄▄▀▄ █ ▄ ▀█ █ █▀▄█   ▀▀  ▀ █ ▄ █
-  █▀▄█▄ ▀▄███ ▀▀█▀▀██▄▄ ▀██▄█ █▀▄▄ ██▄▄▀█
-  ███▄█▄█▄▄    ▀ █  ▀██▀   ▀ ▀▄ ▄▄▄ ▄ ▄ █
-  █ ▄▄▄▄▄ ██▀ ▀█▄  █▀▀▀▀▄▄▀ █ █ █▄█  █▄ █
-  █ █   █ █▀▀▀  █▀█ ▄  ▀ ▀▀▄█ █   ▄ █▀▄██
-  █ █▄▄▄█ █  ▄ ▀▀ ▀ ███▀█▀▄   ▀█▀▄  ▄ ███
-  █▄▄▄▄▄▄▄█▄▄▄█▄▄▄▄▄▄▄▄███▄▄▄████▄▄▄▄▄▄▄█
+  █ ▄▄▄▄▄ █▄▄███▄ █▀▀▀▄█▀█ ▀▄▀█▄█ ▄▄▄▄▄ █
+  █ █   █ █ ▀█   ███▀▀███     ███ █   █ █
+  █ █▄▄▄█ █▄ ▄▄▀█▀▄█▄  ▀███▄█ ▄ █ █▄▄▄█ █
+  █▄▄▄▄▄▄▄█▄▀▄▀▄█▄█ ▀▄▀▄█ █▄█ █ █▄▄▄▄▄▄▄█
+  █    ▀▀▄█▄▀█▀ █▀██▄█▀█ █▀▄█▄▄ ▄█▀▄  ▀▄█
+  █ ▀▄▄ ▄▄  ▄▄▄▀▀███▄███▄█▄█▀▀█  ▀ ▄█  ▀█
+  █▄ ▄█  ▄▄▀ ▀██▄█ ▀  ▀▄█ █▀▄▄ ▀  ▀   █ █
+  █▀▄▀▀▄▄▄▄▄▄▀▀▄▄██▄▄ ▄▀▀█▀▄▄█▀█▀█▀  █▄▀█
+  █▀▀ ▄▄█▄█▀ ▀ ▄▄▄▀ █▀█ ▄▄▀█▄█ ▄█▀▀█▀▄ ▀█
+  ███▄ ▄█▄▀▀▄ ▀ █▄▄▀ ▄███▀▀▀██  ▄▀▀ ▀▄ ▄█
+  █ ▄ ▄█▄▄  ▀▄▀██▄██▄█▀▀▄▄ █▀▄▄  █▀▄██ ██
+  ███ ▀▀▀▄ ▀██ ▄▀██▄▄▀▀█▄▄▄▄▀███▀█▄▄ ▀███
+  ███ ▀█▄▄██ ▀██▄ ▀█   █▀▄█   ▀▀  ▀ █ ▄ █
+  █▀▄▀▀▄ ▄▄▀▀██ █▄▀ █▀▄ ▀██▄█ █▀▄▄ ██▄▄▀█
+  ███████▄█ ▀  ▄  ▀█▀██▀   ▀ ▀▄ ▄▄▄ ▄ ▄ █
+  █ ▄▄▄▄▄ ██▀ ▀▄█▀▄█▀▀▀▀▄▄▀ █ █ █▄█  █▄ █
+  █ █   █ █▀██▀ █▄██▄█ ▀ ▀▀▄█ █   ▄ █▀▄██
+  █ █▄▄▄█ █ ▄  ▀ ██▀█ █▀█▀▄   ▀█▀▄  ▄ ███
+  █▄▄▄▄▄▄▄█▄▄██▄▄▄█▄▄▄▄███▄▄▄████▄▄▄▄▄▄▄█
 
 
 🤖 Open this link on your Android devices (or scan the QR code) to install the app:
-https://expo.dev/accounts/loyallifepilots-team/projects/llp/builds/6c11ce6e-b3b9-4d63-a233-7cf1f9bcede4
+https://expo.dev/accounts/loyallifepilots-team/projects/llp/builds/c4406210-780d-42d5-8740-df0ff013d741
