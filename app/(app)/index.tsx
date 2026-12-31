@@ -9,12 +9,15 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { colors, font, radius, space } from '@/lib/theme';
 import { useAuth } from '@/modules/auth';
 import { useProfile, SECTIONS, ITEMS, completionStats, isAnswered } from '@/modules/profile';
+import { useInbox, unreadCount } from '@/modules/agent';
 
 /** Dashboard: at-a-glance profile health and quick access to every area. */
 export default function Dashboard() {
   const user = useAuth((s) => s.user);
   const items = useProfile((s) => s.items);
   const stats = useMemo(() => completionStats(items), [items]);
+  const messages = useInbox((s) => s.messages);
+  const unread = unreadCount(messages);
   const firstName = (items.preferred_name?.value as string) || (items.full_name?.value as string) || user?.user_metadata?.full_name || 'there';
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -25,6 +28,18 @@ export default function Dashboard() {
         <Text style={font.label}>{greet}</Text>
         <Text style={font.display}>{String(firstName).split(' ')[0]}</Text>
       </Animated.View>
+
+      <Pressable onPress={() => router.push('/(app)/inbox')} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
+        <Card delay={60}>
+          <View style={styles.row}>
+            <View style={{ flex: 1 }}>
+              <Text style={font.title}>Agent inbox</Text>
+              <Text style={font.body}>{unread ? `${unread} new message${unread > 1 ? 's' : ''} from your agent` : 'No new messages from your agent.'}</Text>
+            </View>
+            {unread ? <Text style={styles.badge}>{unread}</Text> : null}
+          </View>
+        </Card>
+      </Pressable>
 
       <Card delay={80}>
         <View style={styles.row}>
@@ -84,6 +99,7 @@ export default function Dashboard() {
 }
 
 const styles = StyleSheet.create({
+  badge: { backgroundColor: colors.danger, color: colors.white, fontWeight: '700', minWidth: 28, textAlign: 'center', paddingVertical: 4, paddingHorizontal: 9, borderRadius: radius.pill, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   big: { fontSize: 28, fontWeight: '700', color: colors.accent, letterSpacing: -0.5 },
   advisorCard: { backgroundColor: colors.accent, borderColor: colors.accent },

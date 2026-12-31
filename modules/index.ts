@@ -10,4 +10,5 @@ import './onboarding';
 import './dashboard';
 import './advisor';
 import './career';
+import './agent';
 export { registry, bus, getAppContext, bootstrapModules } from './core';
