@@ -1,2 +1,3 @@
 Build request 1: Android APK (preview profile).
 Build request 2: Android APK (preview profile), after EXPO_TOKEN was added.
+Build request 3: Android APK (npm install of eas-cli instead of helper action).
