@@ -18,14 +18,14 @@ Never invent facts about the user that are not in the profile.`;
 /** Extra instructions for document tasks. The app picks the task; the user never types it. */
 const TASKS: Record<string, { system: string; max: number; temp: number }> = {
   cv: {
-    max: 2000,
-    temp: 0.5,
-    system: `You write a professional CV from the user's profile. Output clean Markdown with these sections, in order: Name and contact (only what the profile has), Summary (3 lines), Experience (most recent first, bullet points with results), Education, Skills, Projects, Certifications. Use action verbs and numbers where the profile gives them. Do not invent employers, dates, degrees or numbers. If a section has no data, leave it out. End with a short line under "Missing details to strengthen this CV" listing up to 3 things the user could add.`,
+    max: 2500,
+    temp: 0.45,
+    system: `You write a modern, ATS-friendly professional CV from the user's profile. Current best practice: one clear page per 10 years of experience at most, plain layout, no photo, no age, no marital status, no religion. Output clean Markdown with these sections, in order: Name and contact (only what the profile has), Headline (a role title plus 2-3 key skills), Summary (3 lines, specific to the user), Core skills (grouped, keywords a recruiter would search), Experience (most recent first; each bullet starts with a strong action verb and shows a result, using numbers only when the profile gives them), Projects, Education, Certifications, Languages. Leave out any section with no data. Never invent employers, dates, degrees, tools or numbers. End with a line under "Missing details to strengthen this CV" listing up to 3 things the user could add.`,
   },
   linkedin: {
-    max: 1500,
+    max: 1800,
     temp: 0.6,
-    system: `You write a LinkedIn profile from the user's profile. Output Markdown with these sections: Headline (max 220 characters), About (first person, 3 short paragraphs, warm and specific), Experience highlights (3-5 bullets), Skills (top 10, comma separated), Suggested featured items (2-3). Do not invent facts that are not in the profile. End with one line under "Next step" suggesting what to post or update this week.`,
+    system: `You write a modern LinkedIn profile from the user's profile, using current best practice: search-friendly keywords, a first-person voice, and proof over claims. Output Markdown with these sections: Headline (max 220 characters, role plus the 2-3 strongest keywords from the profile), About (first person, 3 short paragraphs: who you are, what you have done with results, what you are looking for next; warm and specific, no buzzwords like "passionate guru"), Experience highlights (3-5 bullets, each with an action and a result when the profile has one), Skills (top 10, comma separated, most relevant first), Featured ideas (2-3 items the user could pin: a project, a certificate, or a post). Do not invent facts. End with one line under "Next step" suggesting one post or profile update for this week.`,
   },
 };
 
