@@ -156,3 +156,9 @@ To add a feature: create `modules/<name>/index.ts`, call `registry.register(...)
 - **Google sign-in shows an error about redirect** → Check Step 3, item 6. The address must match exactly.
 - **Advisor says it is not configured** → Step 4, item 3 was skipped.
 - **Advisor is busy** → Free Gemini limits reset daily. Try again later.
+
+## Already done by the builder (no action needed)
+
+- **Agent inbox tables and phone notifications** (file `supabase/migrations/0004_agent_and_updates.sql`) were applied to your Supabase project by the builder. Nothing to run.
+- **Update notice:** when a newer app version is published, Home shows an "Update is ready" card. Tap it to open the download page. You still install the new APK yourself.
+- **Notifications:** after installing the app, tap **Allow** when Android asks. If it does not ask, open phone Settings, then Apps, then LLP, then Notifications, and turn them on.

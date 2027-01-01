@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { router } from 'expo-router';
@@ -10,6 +9,9 @@ import { colors, font, radius, space } from '@/lib/theme';
 import { useAuth } from '@/modules/auth';
 import { useProfile, SECTIONS, ITEMS, completionStats, isAnswered } from '@/modules/profile';
 import { useInbox, unreadCount } from '@/modules/agent';
+import { useUpdates } from '@/modules/updates';
+import { Linking } from 'react-native';
+import { useEffect, useMemo } from 'react';
 
 /** Dashboard: at-a-glance profile health and quick access to every area. */
 export default function Dashboard() {
@@ -18,6 +20,11 @@ export default function Dashboard() {
   const stats = useMemo(() => completionStats(items), [items]);
   const messages = useInbox((s) => s.messages);
   const unread = unreadCount(messages);
+  const update = useUpdates((s) => s.update);
+  const checkUpdate = useUpdates((s) => s.check);
+  useEffect(() => {
+    checkUpdate();
+  }, []);
   const firstName = (items.preferred_name?.value as string) || (items.full_name?.value as string) || user?.user_metadata?.full_name || 'there';
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -28,6 +35,15 @@ export default function Dashboard() {
         <Text style={font.label}>{greet}</Text>
         <Text style={font.display}>{String(firstName).split(' ')[0]}</Text>
       </Animated.View>
+
+      {update ? (
+        <Pressable onPress={() => Linking.openURL(update.apkPage)} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
+          <Card delay={40}>
+            <Text style={font.title}>Update {update.version} is ready</Text>
+            <Text style={font.body}>{update.notes ?? 'A newer version of LLP is available.'} Tap to download and install.</Text>
+          </Card>
+        </Pressable>
+      ) : null}
 
       <Pressable onPress={() => router.push('/(app)/inbox')} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
         <Card delay={60}>

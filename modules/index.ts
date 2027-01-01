@@ -11,4 +11,5 @@ import './dashboard';
 import './advisor';
 import './career';
 import './agent';
+import './updates';
 export { registry, bus, getAppContext, bootstrapModules } from './core';
